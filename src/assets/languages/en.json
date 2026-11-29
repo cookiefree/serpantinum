@@ -2146,6 +2146,7 @@
       "location": "Retrieve and update geographic coordinates",
       "screenshot": "Capture screen images, record video, or parse QR codes",
       "brightness": "Adjust backlight display brightness",
+      "kbd_backlight": "Adjust keyboard backlight brightness",
       "location_manual": "Set geographic coordinates and timezone manually",
       "gamma": "Adjust color temperature and automatic day/night schedule",
       "translate": "Instant text and selection translator",

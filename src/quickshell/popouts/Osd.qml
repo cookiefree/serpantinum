@@ -32,6 +32,7 @@ PanelWindow {
     function s(val) { return (typeof Scaler !== "undefined") ? Scaler.s(val) : val; }
 
     readonly property color briColor: Qt.lighter(ThemeBackend.mauve, 1.1)
+    readonly property color kbdColor: Qt.lighter(ThemeBackend.yellow, 1.1)
     readonly property color volColor: Qt.lighter(ThemeBackend.sapphire, 1.5)
     readonly property color micColor: Qt.lighter(ThemeBackend.mauve, 1.3)
     readonly property color capsColor: Qt.lighter(ThemeBackend.peach, 1.2)
@@ -82,6 +83,15 @@ PanelWindow {
             muted: false,
             value: osdWindow.briVal,
             icon: osdWindow.briVal > 66 ? "󰃠" : (osdWindow.briVal > 33 ? "󰃟" : "󰃞"),
+            title: ""
+        },
+        "kbdbacklight": {
+            toggle: false,
+            allowed: true,
+            color: osdWindow.kbdColor,
+            muted: false,
+            value: KeyboardBacklight.value,
+            icon: KeyboardBacklight.value > 0 ? "󰌌" : "󰌐",
             title: ""
         },
         "capslock": {
@@ -146,6 +156,8 @@ PanelWindow {
         } else if (osdWindow.kind === "brightness") {
             Brightness.toggle();
             OsdController.briVal = Brightness.value;
+        } else if (osdWindow.kind === "kbdbacklight") {
+            KeyboardBacklight.toggle();
         }
     }
 
@@ -155,6 +167,8 @@ PanelWindow {
         if (osdWindow.kind === "brightness") {
             OsdController.briVal = pct;
             Brightness.set(pct);
+        } else if (osdWindow.kind === "kbdbacklight") {
+            KeyboardBacklight.set(pct);
         } else if (osdWindow.kind === "volume") {
             if (Audio.effectiveSink) Audio.setVolumeAndUnmute(Audio.effectiveSink, pct, true);
         } else if (osdWindow.kind === "mic") {
@@ -166,6 +180,8 @@ PanelWindow {
         OsdController.restartTimer();
         if (osdWindow.kind === "brightness") {
             Brightness.flush();
+        } else if (osdWindow.kind === "kbdbacklight") {
+            KeyboardBacklight.flush();
         } else if (osdWindow.kind === "volume" || osdWindow.kind === "mic") {
             Audio.flushVolume();
         }

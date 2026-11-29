@@ -202,6 +202,17 @@ Controls display backlight and external monitor brightness:
 - `serpantinum brightness backend`: Print active backend (`backlight`, `ddc`, or `none`).
 - `serpantinum brightness watch`: Watch backlight changes with inotify.
 
+### `kbd-backlight`
+
+Controls the keyboard backlight and shows it on the on-screen display:
+
+- `serpantinum kbd-backlight get`: Print current keyboard backlight percentage, or -1 without one (default).
+- `serpantinum kbd-backlight set <0-100>`: Set keyboard backlight to percentage.
+- `serpantinum kbd-backlight raise [percent]`: Increase keyboard backlight, by 5% unless given.
+- `serpantinum kbd-backlight lower [percent]`: Decrease keyboard backlight, by 5% unless given.
+
+Add `--quiet` to change it without showing the on-screen display.
+
 ### `weather`
 
 Queries weather data and manages forecast cache:

@@ -68,6 +68,7 @@ singleton DateTime 1.0 singletons/system/DateTime.qml
 singleton FirstLaunch 1.0 singletons/system/FirstLaunch.qml
 singleton WhatsNew 1.0 singletons/system/WhatsNew.qml
 singleton I18n 1.0 singletons/system/I18n.qml
+singleton KeyboardBacklight 1.0 singletons/system/KeyboardBacklight.qml
 singleton KeyboardLayout 1.0 singletons/system/KeyboardLayout.qml
 CompositorStateBase 1.0 singletons/system/CompositorStateBase.qml
 RefCountedService 1.0 singletons/system/RefCountedService.qml

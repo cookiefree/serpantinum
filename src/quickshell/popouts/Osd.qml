@@ -36,6 +36,7 @@ PanelWindow {
     function s(val) { return (typeof Scaler !== "undefined") ? Scaler.s(val) : val; }
 
     readonly property color briColor: Qt.lighter(ThemeBackend.mauve, 1.1)
+    readonly property color kbdColor: Qt.lighter(ThemeBackend.yellow, 1.1)
     readonly property color volColor: Qt.lighter(ThemeBackend.sapphire, 1.5)
     readonly property color micColor: Qt.lighter(ThemeBackend.mauve, 1.3)
     readonly property color capsColor: Qt.lighter(ThemeBackend.peach, 1.2)
@@ -93,6 +94,7 @@ PanelWindow {
     readonly property int currentVal: {
         if (kind === "volume") return volVal;
         if (kind === "mic") return micVal;
+        if (kind === "kbdbacklight") return KeyboardBacklight.value;
         return briVal;
     }
 
@@ -406,6 +408,7 @@ PanelWindow {
                         } else if (osdWindow.kind === "airplane") {
                             return "󰀝";
                         } else {
+                            if (osdWindow.kind === "kbdbacklight") return KeyboardBacklight.value > 0 ? "󰌌" : "󰌐";
                             return osdWindow.briVal > 66 ? "󰃠" : (osdWindow.briVal > 33 ? "󰃟" : "󰃞");
                         }
                     }
@@ -420,7 +423,7 @@ PanelWindow {
                         } else if (osdWindow.isToggleKind) {
                             return osdWindow.isToggleActive ? osdWindow.toggleActiveColor : ThemeBackend.overlay0;
                         } else {
-                            return osdWindow.briColor;
+                            return osdWindow.kind === "kbdbacklight" ? osdWindow.kbdColor : osdWindow.briColor;
                         }
                     }
                     onClicked: {
@@ -447,6 +450,8 @@ PanelWindow {
                             let target = osdWindow.briVal > 0 ? 0 : 100;
                             OsdController.briVal = target;
                             Quickshell.execDetached(["serpantinum-core", "brightness", "set", target.toString()]);
+                        } else if (osdWindow.kind === "kbdbacklight") {
+                            KeyboardBacklight.toggle();
                         }
                     }
                 }
@@ -487,7 +492,7 @@ PanelWindow {
                         } else if (osdWindow.kind === "mic") {
                             return osdWindow.isMicMuted ? ThemeBackend.surface2 : osdWindow.micColor;
                         } else {
-                            return osdWindow.briColor;
+                            return osdWindow.kind === "kbdbacklight" ? osdWindow.kbdColor : osdWindow.briColor;
                         }
                     }
 
@@ -511,6 +516,8 @@ PanelWindow {
                             briCmdThrottle.stop();
                             Quickshell.execDetached(["serpantinum-core", "brightness", "set", briCmdThrottle.targetPct.toString()]);
                             briCmdThrottle.targetPct = -1;
+                        } else if (osdWindow.kind === "kbdbacklight") {
+                            KeyboardBacklight.flush();
                         }
                     }
                     onMoved: val => {
@@ -520,6 +527,8 @@ PanelWindow {
                             OsdController.briVal = pct;
                             briCmdThrottle.targetPct = pct;
                             if (!briCmdThrottle.running) briCmdThrottle.start();
+                        } else if (osdWindow.kind === "kbdbacklight") {
+                            KeyboardBacklight.set(pct);
                         } else if (osdWindow.kind === "volume") {
                             cmdThrottle.targetPct = pct;
                             if (!cmdThrottle.running) cmdThrottle.start();
@@ -574,6 +583,7 @@ PanelWindow {
                             } else if (osdWindow.kind === "airplane") {
                                 return "󰀝";
                             } else {
+                                if (osdWindow.kind === "kbdbacklight") return KeyboardBacklight.value > 0 ? "󰌌" : "󰌐";
                                 return osdWindow.briVal > 66 ? "󰃠" : (osdWindow.briVal > 33 ? "󰃟" : "󰃞");
                             }
                         }
@@ -588,7 +598,7 @@ PanelWindow {
                             } else if (osdWindow.isToggleKind) {
                                 return osdWindow.isToggleActive ? osdWindow.toggleActiveColor : ThemeBackend.overlay0;
                             } else {
-                                return osdWindow.briColor;
+                                return osdWindow.kind === "kbdbacklight" ? osdWindow.kbdColor : osdWindow.briColor;
                             }
                         }
                         onClicked: {
@@ -615,6 +625,8 @@ PanelWindow {
                                 let target = osdWindow.briVal > 0 ? 0 : 100;
                                 OsdController.briVal = target;
                                 Quickshell.execDetached(["serpantinum-core", "brightness", "set", target.toString()]);
+                            } else if (osdWindow.kind === "kbdbacklight") {
+                                KeyboardBacklight.toggle();
                             }
                         }
                     }
@@ -692,7 +704,7 @@ PanelWindow {
                         } else if (osdWindow.kind === "mic") {
                             return osdWindow.isMicMuted ? ThemeBackend.surface2 : osdWindow.micColor;
                         } else {
-                            return osdWindow.briColor;
+                            return osdWindow.kind === "kbdbacklight" ? osdWindow.kbdColor : osdWindow.briColor;
                         }
                     }
 
@@ -715,6 +727,8 @@ PanelWindow {
                             briCmdThrottle.stop();
                             Quickshell.execDetached(["serpantinum-core", "brightness", "set", briCmdThrottle.targetPct.toString()]);
                             briCmdThrottle.targetPct = -1;
+                        } else if (osdWindow.kind === "kbdbacklight") {
+                            KeyboardBacklight.flush();
                         }
                     }
                     onMoved: val => {
@@ -724,6 +738,8 @@ PanelWindow {
                             OsdController.briVal = pct;
                             briCmdThrottle.targetPct = pct;
                             if (!briCmdThrottle.running) briCmdThrottle.start();
+                        } else if (osdWindow.kind === "kbdbacklight") {
+                            KeyboardBacklight.set(pct);
                         } else if (osdWindow.kind === "volume") {
                             cmdThrottle.targetPct = pct;
                             if (!cmdThrottle.running) cmdThrottle.start();

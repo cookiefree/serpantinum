@@ -205,6 +205,11 @@ Item {
         function display(kind: string): void {
             controller.show(kind);
         }
+
+        function keyboardBacklight(percent: int): void {
+            KeyboardBacklight.sync(percent);
+            controller.show("kbdbacklight");
+        }
     }
 
     function hide() {
